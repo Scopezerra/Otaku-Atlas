@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b13">
+  <meta name="description" content="Explore trending anime and find recommendations tailored to your AniList profile.">
+  <title>Otaku Atlas — Anime Discovery</title>
+  <link rel="icon" href="./assets/atlas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#explore" aria-label="Otaku Atlas home"><img src="./assets/atlas.svg" alt="" width="36" height="36"><span>Otaku<span class="brand-accent">Atlas</span></span></a>
+      <nav class="navigation" aria-label="Main">
+        <a data-nav="explore" href="#explore" aria-current="page"><i data-icon="compass"></i>Explore</a>
+        <a data-nav="user" href="#by-user"><i data-icon="user"></i>By User</a>
+      </nav>
+      <a class="data-source" href="https://anilist.co/" target="_blank" rel="noopener noreferrer"><span class="source-mark" aria-hidden="true">A<span>L</span></span> <span>Powered by AniList</span></a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section id="explore-view" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="hero-title">Find your next<br><em>anime obsession.</em></h1>
+          <p>Discover what’s trending or find your perfect match with recommendations based on your AniList profile.</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" id="browse"><i data-icon="compass"></i>Browse anime</button>
+            <a class="button secondary" href="#by-user"><i data-icon="sparkles"></i>Find my matches</a>
+          </div>
+        </div>
+      </div>
+      <section id="explore-catalog" class="collection" aria-labelledby="explore-heading">
+        <div class="section-heading">
+          <span class="section-icon"><i data-icon="compass"></i></span>
+          <div class="section-copy"><h2 id="explore-heading" tabindex="-1">Explore anime</h2><p>Browse what’s trending, or find something in your favorite genre.</p></div>
+          <label class="select-shell explore-sort"><i data-icon="sort"></i><span class="sr-only">Sort anime</span><select id="explore-sort"><option value="trending">Trending</option><option value="popular">Most popular</option><option value="score">Highest score</option></select><i data-icon="chevron"></i></label>
+        </div>
+        <div class="genres" id="explore-genres" aria-label="Filter by genre"></div>
+        <div class="collection-meta"><span id="explore-context"></span><span id="explore-count" role="status"></span></div>
+        <div id="explore-notice"></div>
+        <div class="card-grid" id="explore-results" aria-busy="true"></div>
+        <div class="load-area" id="explore-more" hidden><button type="button" class="button secondary" id="load-more">Load more</button></div>
+      </section>
+    </section>
+    <section id="user-view" aria-labelledby="user-heading" hidden>
+      <div class="hero user-hero">
+        <div class="hero-copy">
+          <h1 id="user-heading">Find <em>your matches.</em></h1>
+          <p>Enter a public AniList username to see your watch stats and discover anime that fits your taste.</p>
+          <form id="profile-form" class="profile-form">
+            <label class="sr-only" for="username">AniList username</label>
+            <div class="username-field"><i data-icon="user"></i><input id="username" name="username" required maxlength="30" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="AniList username"></div>
+            <button type="submit" class="button primary"><i data-icon="search"></i>Find recommendations</button>
+          </form>
+        </div>
+      </div>
+      <div id="user-status" class="user-status" aria-live="polite"></div>
+      <div id="user-profile"></div>
+      <section id="user-recommendations" class="collection user-collection" aria-labelledby="recommendation-heading" hidden>
+        <div class="section-heading">
+          <span class="section-icon"><i data-icon="sparkles"></i></span>
+          <div class="section-copy"><h2 id="recommendation-heading">Recommended for you</h2><p>Matched to your favorites and the genres you watch.</p></div>
+        </div>
+        <div class="recommendation-controls" id="recommendation-controls" hidden>
+          <label class="select-shell"><i data-icon="sort"></i><span class="sr-only">Sort recommendations</span><select id="user-sort"><option value="match">Best match</option><option value="score">Highest score</option></select><i data-icon="chevron"></i></label>
+          <label class="select-shell"><span class="sr-only">Filter recommendations by genre</span><select id="user-genre"><option value="">All genres</option></select><i data-icon="chevron"></i></label>
+          <label class="select-shell"><span class="sr-only">Filter recommendations by format</span><select id="user-format"><option value="">All formats</option></select><i data-icon="chevron"></i></label>
+        </div>
+        <div class="collection-meta" id="user-count" role="status"></div>
+        <div id="recommendation-notice"></div>
+        <div class="card-grid" id="user-results"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand footer-brand" href="#explore"><img src="./assets/atlas.svg" alt="" width="26" height="26"><span>Otaku<span class="brand-accent">Atlas</span></span></a><p>Anime data and profiles from <a href="https://anilist.co/" target="_blank" rel="noopener noreferrer">AniList</a>.</p></div></footer>
+</body>
+</html>
